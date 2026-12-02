@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>محاكي اختبار قواعد اللغة العربية</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efe0;--ink:#2b2118;--card:#fffaf0;--gold:#b8862b;--teal:#0f5c5a;--ok:#1f7a4d;--bad:#b3372f;--line:#e0d2b4;--p:rgba(184,134,43,.08);--okc:31,122,77;--badc:179,55,47;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17120d;--ink:#f1e7d3;--card:#231b13;--gold:#e0b252;--teal:#5fbfb8;--ok:#58c58a;--bad:#ff8a80;--line:#3d3120;--p:rgba(224,178,82,.07);--okc:88,197,138;--badc:255,138,128}}
+:root[data-theme="dark"]{--bg:#17120d;--ink:#f1e7d3;--card:#231b13;--gold:#e0b252;--teal:#5fbfb8;--ok:#58c58a;--bad:#ff8a80;--line:#3d3120;--p:rgba(224,178,82,.07);--okc:88,197,138;--badc:255,138,128}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:'Noto Kufi Arabic','Segoe UI',Tahoma,sans-serif;line-height:1.9;background-image:linear-gradient(45deg,var(--p) 25%,transparent 25%,transparent 75%,var(--p) 75%),linear-gradient(45deg,var(--p) 25%,transparent 25%,transparent 75%,var(--p) 75%);background-size:32px 32px;background-position:0 0,16px 16px}
+h1,h2,h3,.k{font-family:'Reem Kufi','Noto Kufi Arabic',Tahoma,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:18px 14px 40px}
+.hd{text-align:center;padding:22px 12px;border:2px solid var(--gold);border-radius:6px;background:var(--card);position:relative;outline:2px solid var(--line);outline-offset:5px}
+.hd h1{margin:0;font-size:1.7rem;color:var(--teal)}
+.hd p{margin:4px 0 0;font-size:.85rem;opacity:.8}
+.orn{color:var(--gold);letter-spacing:8px;font-size:1.1rem}
+.gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:26px 0}
+.g{background:var(--card);border:2px solid var(--gold);border-radius:80px 80px 8px 8px;padding:18px 8px 12px;text-align:center;cursor:pointer;color:inherit;font:inherit;transition:.2s}
+.g:hover{transform:translateY(-3px);background:var(--line)}
+.g b{display:block;font-family:'Reem Kufi';font-size:2rem;color:var(--gold);line-height:1.2}
+.g span{font-size:.85rem;display:block}
+.g i{font-style:normal;font-size:.75rem;color:var(--ok)}
+.bt{font-family:'Reem Kufi';font-size:1rem;background:var(--teal);color:#fff;border:0;border-radius:6px;padding:10px 22px;cursor:pointer;margin:6px 4px;border-bottom:3px solid var(--gold)}
+.bt.o{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+.cd{background:var(--card);border:2px solid var(--line);border-right:6px solid var(--gold);border-radius:8px;padding:16px 18px;margin:14px 0}
+.cd h2,.cd h3{margin:0 0 6px;color:var(--teal)}
+.pb{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0}
+.pb div{height:100%;background:var(--gold);transition:.3s}
+.op{display:block;width:100%;text-align:right;font:inherit;background:var(--bg);color:inherit;border:2px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0;cursor:pointer}
+.op:hover:not(:disabled){border-color:var(--gold)}
+.op.ok{border-color:var(--ok);background:rgba(var(--okc),.18)}
+.op.no{border-color:var(--bad);background:rgba(var(--badc),.18)}
+input{font:inherit;font-size:16px;-webkit-appearance:none;width:100%;box-sizing:border-box;padding:10px;border:2px solid var(--gold);border-radius:8px;background:var(--bg);color:var(--ink);margin:8px 0}
+.fb{border-radius:8px;padding:12px 14px;margin-top:12px}
+.fb.ok{background:rgba(var(--okc),.15);border:2px solid var(--ok)}
+.fb.no{background:rgba(var(--badc),.15);border:2px solid var(--bad)}
+.tag{font-family:'Reem Kufi';font-size:.8rem;color:var(--gold)}
+.ft{text-align:center;margin-top:30px;padding-top:14px;border-top:2px dashed var(--gold);font-family:'Reem Kufi';color:var(--teal);font-size:1.05rem}
+.big{font-size:3rem;text-align:center;color:var(--gold);font-family:'Reem Kufi'}
+</style>
+</head>
+<body>
+<div class="w" id="app"></div>
+<script>
+var G=[
+{n:'الفعل الماضي',e:'الفعل الماضي <b>مبني</b> دائماً. يُبنى على: <b>الفتح</b> إذا لم يتصل به شيء أو اتصلت به تاء التأنيث الساكنة أو ألف الاثنين. <b>السكون</b> مع تاء الفاعل ونون النسوة و(نا). <b>الضم</b> مع واو الجماعة.',q:[
+{t:'mc',q:'الفعل (كتبنا) مبني على:',o:['الفتح','السكون','الضم','الكسر'],a:1,w:'لاتصاله بـ (نا) المتكلمين، وهي تُبنى معها الأفعال على السكون.'},
+{t:'tf',q:'الفعل الماضي المتصل به واو الجماعة يُبنى على الفتح.',a:false,w:'يُبنى على الضم لاتصاله بواو الجماعة، مثل: لعبوا.'},
+{t:'fill',q:'يُبنى الفعل الماضي على ___ عند اتصاله بتاء الفاعل المتحركة.',a:['السكون','سكون'],w:'تاء الفاعل ونون النسوة و(نا) توجب البناء على السكون، مثل: كتبتُ.'}]},
+{n:'رفع المضارع',e:'يُرفع المضارع إذا خلا من الناصب والجازم. علامات الرفع: <b>الضمة الظاهرة</b> للصحيح الآخر، <b>الضمة المقدرة</b> للمعتل (للتعذر مع الألف، وللثقل مع الواو والياء)، و<b>ثبوت النون</b> للأفعال الخمسة.',q:[
+{t:'mc',q:'علامة رفع (يسعى المؤمن):',o:['الضمة الظاهرة','الضمة المقدرة للتعذر','ثبوت النون','الضمة المقدرة للثقل'],a:1,w:'الفعل معتل الآخر بالألف، فالضمة مقدرة منع من ظهورها التعذر.'},
+{t:'tf',q:'(العمال يعملون بجد): علامة رفع الفعل الضمة الظاهرة.',a:false,w:'(يعملون) من الأفعال الخمسة، وعلامة رفعه ثبوت النون.'},
+{t:'fill',q:'(يدعو الخطيب): الضمة المقدرة على الواو منع من ظهورها ___.',a:['الثقل','ثقل','للثقل'],w:'الواو والياء يمنع من ظهور الضمة عليهما الثقل، أما الألف فالتعذر.'}]},
+{n:'نصب المضارع',e:'ينصب المضارع إذا سبقته: <b>أن، لن، كي، حتى، لام التعليل</b>. علامات النصب: <b>الفتحة الظاهرة</b>، <b>الفتحة المقدرة</b> (للألف فقط)، <b>حذف النون</b> للأفعال الخمسة.',q:[
+{t:'mc',q:'علامة نصب (لن يكتبوا الواجب):',o:['الفتحة الظاهرة','حذف النون','السكون','الضمة'],a:1,w:'(يكتبوا) من الأفعال الخمسة فينصب بحذف النون.'},
+{t:'tf',q:'(لن يسعى الطالب): منصوب بالفتحة المقدرة للتعذر.',a:true,w:'معتل بالألف، فالفتحة مقدرة على الألف للتعذر.'},
+{t:'fill',q:'أدرس ___ أتفوق. (أداة نصب تفيد الغاية)',a:['حتى'],w:'(حتى) تفيد الغاية أو التعليل وتنصب المضارع بأن مضمرة.'}]},
+{n:'جزم المضارع',e:'علامات الجزم: <b>السكون</b> للصحيح الآخر، <b>حذف حرف العلة</b> للمعتل، <b>حذف النون</b> للأفعال الخمسة. الجازم نوعان: ما يجزم فعلاً واحداً (لم، لما، لام الأمر، لا الناهية) وما يجزم فعلين (أدوات الشرط: إن، من، ما، مهما، متى...).',q:[
+{t:'mc',q:'علامة جزم (لم تنسوا):',o:['حذف النون','السكون','حذف حرف العلة','الفتحة'],a:0,w:'(تنسوا) من الأفعال الخمسة، فيجزم بحذف النون.'},
+{t:'tf',q:'(لم يخشَ): علامة جزمه حذف الألف.',a:true,w:'الفعل معتل بالألف، فجزمه بحذف حرف العلة.'},
+{t:'fill',q:'أداة الشرط الجازمة التي تدل على العاقل هي ___.',a:['من','مَن'],w:'(مَن) للعاقل، و(ما ومهما) لغير العاقل.'}]},
+{n:'المبني للمجهول',e:'يُحذف الفاعل ويحل المفعول به محله فيسمى <b>نائب فاعل</b>. الماضي: نضم الأول ونكسر ما قبل الآخر (كُتِبَ). المضارع: نضم الأول ونفتح ما قبل الآخر (يُكتَبُ). ولا يُبنى <b>الأمر</b> للمجهول.',q:[
+{t:'mc',q:'المبني للمجهول من (شَرِبَ):',o:['شُرِبَ','شَرِبَ','يُشْرَبُ','شَرُبَ'],a:0,w:'الماضي: ضم الأول وكسر ما قبل الآخر.'},
+{t:'tf',q:'فعل الأمر يُبنى للمجهول.',a:false,w:'يُبنى للمجهول الماضي والمضارع فقط.'},
+{t:'fill',q:'(كُتِبَ الدرسُ): كلمة (الدرس) تعرب ___.',a:['نائب فاعل','نائب الفاعل'],w:'حل المفعول به محل الفاعل المحذوف وأخذ حكمه من الرفع.'}]},
+{n:'الأخطاء الشائعة',e:'من أهم التصويبات: اختلفوا <b>في</b> الشيء، تزوج <b>بها</b>، حضر الطلاب (لا تواجد)، حاز الشهادة، أرجو لك الشفاء، أجاب <b>عن</b> السؤال، أخذت الأدوية <b>كافة</b>، تسلمت الراتب.',q:[
+{t:'mc',q:'أي العبارات فصيحة؟',o:['اختلفوا على الأمر','اختلفوا في الأمر','تزوج منها','تواجد الطلاب'],a:1,w:'الفعل (اختلف) يتعدى بحرف الجر (في).'},
+{t:'tf',q:'كلمة (كافة) تعرب حالاً منصوبة.',a:true,w:'تأتي بعد اسم مؤكَّد، مثل: أخذت الأدوية كافةً.'},
+{t:'fill',q:'صوّب: (حاز على الشهادة) ← حاز ___.',a:['الشهادة','الشهادة'],w:'(حاز) فعل متعدٍّ بنفسه فلا يحتاج إلى حرف الجر.'}]},
+{n:'النعت',e:'النعت تابع يبين صفة في المنعوت، ويطابقه في: <b>الإعراب، التعريف والتنكير، التذكير والتأنيث، الإفراد والتثنية والجمع</b>. أغراضه: <b>التوضيح</b> للمعرفة، <b>التخصيص</b> للنكرة، <b>المدح</b>، <b>الذم</b>.',q:[
+{t:'mc',q:'غرض النعت في (قرأتُ كتاباً مفيداً):',o:['التوضيح','التخصيص','المدح','الذم'],a:1,w:'المنعوت (كتاباً) نكرة، فالنعت يخصصها ويقلل عمومها.'},
+{t:'tf',q:'يطابق النعت منعوته في الإعراب والتعريف والتذكير والإفراد.',a:true,w:'هذه أربعة أمور من عشرة يطابق فيها النعت المنعوت.'},
+{t:'fill',q:'(جاء الرجل البخيل): غرض النعت ___.',a:['الذم','ذم'],w:'(البخيل) صفة تدل على العيب فغرضها الذم.'}]},
+{n:'المبتدأ',e:'الجملة الاسمية: <b>مبتدأ + خبر</b> مرفوعان. صور المبتدأ: <b>اسم ظاهر</b>، <b>ضمير رفع منفصل</b>، <b>مصدر مؤول</b> (أن + مضارع)، <b>اسم مجرور بحرف جر زائد</b> (من، الباء). ويُحذف وجوباً في المدح والذم وقطع النعت.',q:[
+{t:'mc',q:'صورة المبتدأ في (هما طالبان جيدان):',o:['اسم ظاهر','ضمير منفصل','مصدر مؤول','مجرور بحرف زائد'],a:1,w:'(هما) ضمير رفع منفصل في محل رفع مبتدأ.'},
+{t:'tf',q:'(بحسبك درهم): المبتدأ مجرور لفظاً مرفوع محلاً.',a:true,w:'الباء حرف جر زائد، و(حسب) مبتدأ مرفوع محلاً.'},
+{t:'fill',q:'(بئس الرجل المتكبر): تقدير المبتدأ المحذوف وجوباً ___.',a:['هو'],w:'(المتكبر) خبر لمبتدأ محذوف تقديره (هو) في أسلوب الذم.'}]},
+{n:'الخبر وكان',e:'أنواع الخبر: <b>مفرد</b>، <b>جملة اسمية</b> (فيها ضمير يعود للمبتدأ)، <b>جملة فعلية</b>، <b>شبه جملة</b> (جار ومجرور أو ظرف). كان وأخواتها أفعال ناقصة ترفع المبتدأ اسماً لها وتنصب الخبر خبراً لها.',q:[
+{t:'mc',q:'نوع الخبر في (علي خلف الباب):',o:['مفرد','جملة اسمية','جملة فعلية','شبه جملة'],a:3,w:'(خلف الباب) ظرف مكان مضاف ومضاف إليه، أي شبه جملة.'},
+{t:'tf',q:'(العراق خيراته كثيرة): الخبر جملة فعلية.',a:false,w:'(خيراته كثيرة) مبتدأ وخبر، فهي جملة اسمية.'},
+{t:'fill',q:'(أصبح الضباب كثيفاً): كلمة (كثيفاً) تعرب ___ أصبح.',a:['خبر','خبر أصبح','خبرها'],w:'كان وأخواتها تنصب الخبر، فهو منصوب بالفتحة.'}]}
+];
+var S={v:'h',g:0,qs:[],i:0,sc:0,an:null,d:{}};
+function N(s){return s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim()}
+function $(h){document.getElementById('app').innerHTML=h;window.scrollTo(0,0)}
+var HD='<div class="hd"><div class="orn">◆ ◇ ◆</div><h1>محاكي اختبار قواعد اللغة العربية</h1><p>المرحلة الثانية — المعهد التقني النجف — قسم الاتصالات</p></div>';
+var FT='<div class="ft">إعداد الطالب علي جاسم</div>';
+function R(){
+if(S.v=='h'){var n=Object.keys(S.d).length;
+$(HD+'<div class="cd"><h3>ادخل البوابات</h3>اختر بوابة، اقرأ شرحها، ثم ابدأ أسئلتها. أنجزت <b>'+n+'</b> من 9.</div><div class="gs">'+G.map(function(g,i){return '<button class="g" onclick="go('+i+')"><b>'+(i+1)+'</b><span class="k">'+g.n+'</span>'+(S.d[i]!=null?'<i>★ '+S.d[i]+'/3</i>':'<i>&nbsp;</i>')+'</button>'}).join('')+'</div><div style="text-align:center"><button class="bt" onclick="mix()">الاختبار الشامل (10 أسئلة)</button></div>'+FT)}
+else if(S.v=='g'){var g=G[S.g];$(HD+'<div class="cd"><span class="tag">البوابة '+(S.g+1)+'</span><h2>'+g.n+'</h2><p>'+g.e+'</p></div><div style="text-align:center"><button class="bt" onclick="begin()">ابدأ الاختبار</button><button class="bt o" onclick="S.v=\'h\';R()">رجوع</button></div>'+FT)}
+else if(S.v=='q'){var q=S.qs[S.i],a=S.an,b='';
+if(q.t=='mc')b=q.o.map(function(o,k){var c=a?(k==q.a?' ok':(k==a.v?' no':'')):'';return '<button class="op'+c+'" '+(a?'disabled':'onclick="ck('+k+')"')+'>'+o+'</button>'}).join('');
+else if(q.t=='tf')b=[true,false].map(function(v){var c=a?(v==q.a?' ok':(v===a.v?' no':'')):'';return '<button class="op'+c+'" '+(a?'disabled':'onclick="ck('+v+')"')+'>'+(v?'صح':'خطأ')+'</button>'}).join('');
+else b='<input id="f" placeholder="اكتب إجابتك" '+(a?'disabled value="'+a.v+'"':'onkeydown="if(event.key==\'Enter\')ck(this.value)"')+'>'+(a?'':'<button class="bt" onclick="ck(document.getElementById(\'f\').value)">تأكيد</button>');
+var ca=q.t=='mc'?q.o[q.a]:(q.t=='tf'?(q.a?'صح':'خطأ'):q.a[0]);
+var fb=a?'<div class="fb '+(a.ok?'ok':'no')+'"><b>'+(a.ok?'أحسنت ✓ إجابة صحيحة':'إجابة خاطئة ✗ — الصحيح: '+ca)+'</b><br>السبب: '+q.w+'</div><div style="text-align:center"><button class="bt" onclick="nx()">'+(S.i+1<S.qs.length?'السؤال التالي':'عرض النتيجة')+'</button></div>':'';
+$(HD+'<div class="cd"><span class="tag">'+(q.gn||G[S.g].n)+' — سؤال '+(S.i+1)+' من '+S.qs.length+'</span><div class="pb"><div style="width:'+(S.i/S.qs.length*100)+'%"></div></div><h3>'+q.q+'</h3>'+b+fb+'</div>')}
+else{var p=S.sc/S.qs.length,st=p>=.9?'★★★':p>=.6?'★★☆':'★☆☆';
+$(HD+'<div class="cd" style="text-align:center"><div class="big">'+st+'</div><h2>'+S.sc+' من '+S.qs.length+'</h2><p>'+(p>=.9?'ممتاز، أتقنت هذه البوابة!':p>=.6?'جيد، راجع الشرح مرة أخرى.':'تحتاج مراجعة، أعد قراءة الشرح وحاول ثانية.')+'</p><button class="bt" onclick="'+(S.g>=0?'begin()':'mix()')+'">إعادة</button><button class="bt o" onclick="S.v=\'h\';R()">الرئيسية</button></div>'+FT)}}
+function go(i){S.g=i;S.v='g';R()}
+function begin(){S.qs=G[S.g].q;S.i=0;S.sc=0;S.an=null;S.v='q';R()}
+function mix(){var a=[];G.forEach(function(g){g.q.forEach(function(q){a.push(Object.assign({gn:g.n},q))})});a.sort(function(){return Math.random()-.5});S.g=-1;S.qs=a.slice(0,10);S.i=0;S.sc=0;S.an=null;S.v='q';R()}
+function ck(v){var q=S.qs[S.i],ok=q.t=='fill'?q.a.some(function(x){return N(x)==N(v)}):v===(q.t=='mc'?q.a:q.a);if(ok)S.sc++;S.an={ok:ok,v:v};R()}
+function nx(){S.i++;S.an=null;if(S.i>=S.qs.length){if(S.g>=0)S.d[S.g]=Math.max(S.d[S.g]||0,S.sc);S.v='r'}R()}
+R();
+</script>
+</body>
+</html>
